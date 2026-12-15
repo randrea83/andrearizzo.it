@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costo del lavoro | Andrea Rizzo, Commercialista ad Asti</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --success: #2ecc71;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .input-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+        
+        .result-section {
+            flex: 2;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .btn-calcola {
+            margin-top: 5px;
+            margin-bottom: 8px;
+        }
+        .btn-calcola button {
+            width: 100%;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            color: white;
+            border: none;
+            padding: 11px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            flex: 1;
+            transition: background 0.3s;
+        }
+
+        #calculateBtn {
+            background: var(--secondary);
+        }
+        #calculateBtn:hover { background: #2980b9; }
+
+        #printSintesiBtn {
+            background: var(--success);
+        }
+        #printSintesiBtn:hover { background: #27ae60; }
+
+        #printDettaglioBtn {
+            background: var(--accent);
+        }
+        #printDettaglioBtn:hover { background: #c0392b; }
+        
+        .result-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .result-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .result-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .breakdown {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .breakdown-label {
+            color: #666;
+        }
+        
+        .breakdown-value {
+            font-weight: 600;
+        }
+        
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            flex: 1;
+            min-width: 150px;
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .level-info {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .contributions-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .contribution-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .contribution-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .contribution-value {
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .input-section {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .contributions-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .riga-flag { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+        .riga-flag input { width: 18px; height: 18px; margin-top: 4px; flex-shrink: 0; }
+        .info-box { margin: 0 20px 20px; padding: 15px 18px; background: #f8f9fa; border-left: 4px solid var(--primary); border-radius: 5px; font-size: 14px; color: #444; }
+        .info-box p + p, .info-box ul { margin-top: 8px; }
+        .info-box ul { padding-left: 20px; }
+        [hidden] { display: none !important; }
+
+        /* Visibili solo in stampa */
+        .print-params { display: none; }
+        .print-date   { display: none; }
+
+        /* ============================================================
+           STAMPA PDF — design rifatto da zero
+           Due modalità: body.print-sintesi | body.print-dettaglio
+        ============================================================ */
+        @media print {
+            @page { size: A4; margin: 10mm 12mm 10mm 12mm; }
+
+            body {
+                background: white;
+                padding: 0;
+                font-size: 11px;
+                color: #1a1a2e;
+            }
+            .container { box-shadow: none; border-radius: 0; }
+
+            /* --- elementi nascosti in stampa --- */
+            .btn-calcola,
+            .btn-row,
+            .level-info,
+            .input-section { display: none !important; }
+            .info-box { margin: 8px 16px 0; padding: 6px 10px; font-size: 8px; }
+            .info-box ul { margin-top: 3px; }
+
+            /* --- header --- */
+            header {
+                padding: 11px 16px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+            }
+            h1 { font-size: 17px; margin-bottom: 2px; }
+            .description { font-size: 10px; opacity: 0.8; }
+            .print-date {
+                display: block !important;
+                font-size: 10px;
+                opacity: 0.8;
+                text-align: right;
+                white-space: nowrap;
+                margin-left: 16px;
+                flex-shrink: 0;
+            }
+
+            /* --- banda parametri --- */
+            .print-params {
+                display: flex !important;
+                flex-wrap: wrap;
+                gap: 2px 22px;
+                background: #eef1f6;
+                border-top: 1px solid rgba(255,255,255,0.15);
+                border-bottom: 2px solid #2c3e50;
+                padding: 7px 16px;
+            }
+            .print-param-item { line-height: 1.25; }
+            .print-param-label {
+                font-size: 7.5px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                color: #777;
+                font-weight: 700;
+            }
+            .print-param-value {
+                font-size: 11px;
+                font-weight: 700;
+                color: #2c3e50;
+            }
+
+            /* --- area risultati --- */
+            .content {
+                display: block !important;
+                padding: 11px 16px !important;
+            }
+            .result-section {
+                padding: 0 !important;
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .result-section > .result-card:nth-child(n+3),
+            .result-section > .stats { grid-column: 1 / -1; }
+
+            .result-card {
+                margin: 0;
+                padding: 10px 12px;
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #dde3ec;
+                border-left: 3px solid #3498db;
+                border-radius: 4px;
+            }
+            .result-title {
+                font-size: 9.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                color: #666;
+                margin-bottom: 3px;
+            }
+            .result-value {
+                font-size: 21px;
+                font-weight: 700;
+                color: #2c3e50;
+                line-height: 1.1;
+            }
+            .breakdown { margin-top: 7px; padding-top: 6px; border-top: 1px solid #eee; }
+            .breakdown-item { margin-bottom: 2px; }
+            .breakdown-label { font-size: 9px; color: #666; }
+            .breakdown-value { font-size: 9px; font-weight: 600; }
+
+            .contributions-info {
+                grid-template-columns: 1fr 1fr;
+                gap: 4px;
+                margin-top: 7px;
+            }
+            .contribution-item {
+                padding: 4px 6px;
+                border-left: 2px solid #3498db;
+            }
+            .contribution-label { font-size: 8.5px; }
+            .contribution-value { font-size: 9.5px; }
+
+            /* --- barra statistiche (sfondo scuro) --- */
+            .stats {
+                display: flex !important;
+                gap: 0;
+                margin-top: 0;
+                padding: 0;
+                background: #2c3e50;
+                border-radius: 4px;
+                overflow: hidden;
+            }
+            .stat-item {
+                flex: 1;
+                padding: 9px 6px;
+                text-align: center;
+                background: transparent !important;
+                border-right: 1px solid rgba(255,255,255,0.1);
+            }
+            .stat-item:last-child { border-right: none; }
+            .stat-value {
+                font-size: 13px;
+                font-weight: 700;
+                color: #fff !important;
+            }
+            .stat-label {
+                font-size: 8px;
+                color: rgba(255,255,255,0.65) !important;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+
+            /* ====== MODALITÀ SINTESI ======
+               Solo i totali, nessun dettaglio */
+            body.print-sintesi .breakdown,
+            body.print-sintesi .contributions-info { display: none !important; }
+            body.print-sintesi .result-value { font-size: 28px; margin-top: 5px; }
+            body.print-sintesi .result-card { padding: 14px 14px; }
+
+            /* ====== MODALITÀ DETTAGLIO ======
+               Tutto visibile — nessuna regola aggiuntiva necessaria */
+        }
+    </style>
+<link rel="canonical" href="https://www.andrearizzo.it/strumenti/costo-del-lavoro/">
+<meta name="description" content="Quanto costa un dipendente all'azienda e quanto prende netto, per contratto e livello. Calcolatore gratuito di Andrea Rizzo, Dottore Commercialista ad Asti.">
+</head>
+<body>
+<div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#17202A;color:#E8ECE8;padding:10px 16px;font-size:14px;line-height:1.4;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between">
+  <a href="/" style="color:#fff;font-weight:700;text-decoration:none">Andrea Rizzo, Dottore Commercialista</a>
+  <span>Risultato indicativo, non è una consulenza. <a href="/strumenti/" style="color:#fff">Altri strumenti</a> · <a href="/#contatti" style="color:#fff">Contatta lo studio</a></span>
+</div>
+    <div class="container">
+        <header>
+            <div>
+                <h1>Calcolatore Costo del Lavoro 2026</h1>
+                <p class="description">Calcola la RAL, il costo aziendale e il netto in busta paga</p>
+            </div>
+            <div class="print-date" id="printDate"></div>
+        </header>
+        <div class="print-params" id="printParams"></div>
+
+        <div class="content">
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="contractType">Tipo di contratto:</label>
+                    <select id="contractType">
+                        <option value="commercio">Commercio e terziario (Confcommercio)</option>
+                        <option value="metalmeccanico">Metalmeccanico industria</option>
+                        <option value="ristorazione">Ristorazione e bar (Pubblici esercizi)</option>
+                        <option value="turismo">Turismo – Alberghi (Federalberghi)</option>
+                        <option value="studi_professionali">Studi Professionali</option>
+                        <option value="estetica">Acconciatura ed estetica (artigiani)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contractDuration">Durata contratto:</label>
+                    <select id="contractDuration">
+                        <option value="indeterminato">Tempo indeterminato</option>
+                        <option value="determinato">Tempo determinato</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="workType">Tipologia lavoro:</label>
+                    <select id="workType">
+                        <option value="fulltime">Full-time</option>
+                        <option value="parttime">Part-time</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="gruppoOre" hidden>
+                    <label for="weeklyHours">Ore settimanali (tempo pieno 40):</label>
+                    <input type="number" id="weeklyHours" value="20" min="1" max="40">
+                </div>
+
+                <div class="form-group">
+                    <label for="contractLevel">Livello contrattuale:</label>
+                    <select id="contractLevel"></select>
+                    <div class="level-info" id="notaLivello"></div>
+                </div>
+
+                <div class="form-group" id="gruppoIndennita" hidden>
+                    <label for="indennita">Responsabile tecnico:</label>
+                    <select id="indennita">
+                        <option value="si">Sì, indennità di funzione 100 €</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="qualifica">Qualifica:</label>
+                    <select id="qualifica">
+                        <option value="impiegato">Impiegato</option>
+                        <option value="operaio">Operaio</option>
+                    </select>
+                    <div class="level-info">Cambia i contributi solo nell'industria e nell'artigianato</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dimensione">Dipendenti dell'azienda:</label>
+                    <select id="dimensione"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tassoInail">Tasso INAIL (per mille):</label>
+                    <input type="number" id="tassoInail" value="0" min="0" max="150" step="0.01">
+                    <div class="level-info">Dipende dalla lavorazione: è sul certificato INAIL dell'azienda. Con 0 il premio non è compreso nel costo</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="monthlyPayments">Numero di mensilità:</label>
+                    <select id="monthlyPayments">
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="superminimo">Superminimo accordato mensile (€):</label>
+                    <input type="number" id="superminimo" value="0" min="0" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="scattiAnzianita">Scatti di anzianità mensili (€):</label>
+                    <input type="number" id="scattiAnzianita" value="0" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="unaTantum">Una tantum annuale (€):</label>
+                    <input type="number" id="unaTantum" value="0" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label class="riga-flag"><input type="checkbox" id="agevolazione"> <span>Applica un'agevolazione contributiva</span></label>
+                </div>
+                <div id="gruppoAgevolazione" hidden>
+                    <div class="form-group">
+                        <label for="percSconto">Sconto sui contributi del datore (%):</label>
+                        <input type="number" id="percSconto" value="50" min="0" max="100" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="tettoSconto">Tetto mensile dello sconto (€):</label>
+                        <input type="number" id="tettoSconto" value="0" min="0" step="0.01">
+                        <div class="level-info">Con 0 non c'è tetto. Lo sconto non tocca i contributi ai fondi FIS o FSBA e lo 0,30% per la formazione, che di norma restano dovuti</div>
+                    </div>
+                </div>
+
+                <div class="btn-calcola">
+                    <button id="calculateBtn">Calcola</button>
+                </div>
+                <div class="btn-row">
+                    <button id="printSintesiBtn">PDF Sintesi</button>
+                    <button id="printDettaglioBtn">PDF Dettaglio</button>
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <div class="result-card">
+                    <div class="result-title">Retribuzione Annua Lorda (RAL)</div>
+                    <div class="result-value" id="ralResult">€ 0,00</div>
+                    <div class="breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Retribuzione base mensile:</span>
+                            <span class="breakdown-value" id="monthlySalaryResult">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item" id="rigaIndennita" hidden>
+                            <span class="breakdown-label">+ Indennità di funzione mensile:</span>
+                            <span class="breakdown-value" id="indennitaResult">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">+ Superminimo mensile:</span>
+                            <span class="breakdown-value" id="superminimoResult">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">+ Scatti anzianità mensili:</span>
+                            <span class="breakdown-value" id="scattiAnzianitaResult">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">= Retribuzione mensile totale:</span>
+                            <span class="breakdown-value" id="totalMonthlySalaryResult">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Mensilità:</span>
+                            <span class="breakdown-value" id="monthlyPaymentsResult">0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">+ Una tantum annuale:</span>
+                            <span class="breakdown-value" id="unaTantumResult">€ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-title">Costo totale per l'azienda</div>
+                    <div class="result-value" id="totalCostResult">€ 0,00</div>
+                    <div class="contributions-info">
+                        <div class="contribution-item">
+                            <div class="contribution-label">Aliquota contributi datore:</div>
+                            <div class="contribution-value" id="employerContributionRate">0%</div>
+                        </div>
+                        <div class="contribution-item">
+                            <div class="contribution-label">Contributi datore:</div>
+                            <div class="contribution-value" id="employerContributions">€ 0,00</div>
+                        </div>
+                        <div class="contribution-item" id="casellaSconto" hidden>
+                            <div class="contribution-label">Agevolazione contributiva:</div>
+                            <div class="contribution-value" id="scontoResult">€ 0,00</div>
+                        </div>
+                        <div class="contribution-item" id="casellaNetti" hidden>
+                            <div class="contribution-label">Contributi datore dopo lo sconto:</div>
+                            <div class="contribution-value" id="contributiNetti">€ 0,00</div>
+                        </div>
+                        <div class="contribution-item">
+                            <div class="contribution-label">Aliquota contributi dipendente:</div>
+                            <div class="contribution-value" id="employeeContributionRate">0%</div>
+                        </div>
+                        <div class="contribution-item">
+                            <div class="contribution-label">Contributi dipendente:</div>
+                            <div class="contribution-value" id="employeeContributions">€ 0,00</div>
+                        </div>
+                        <div class="contribution-item">
+                            <div class="contribution-label">Aliquota totale (senza agevolazioni):</div>
+                            <div class="contribution-value" id="totalContributionRate">0%</div>
+                        </div>
+                        <div class="contribution-item">
+                            <div class="contribution-label">Contributi totali:</div>
+                            <div class="contribution-value" id="totalContributions">€ 0,00</div>
+                        </div>
+                        <div class="contribution-item">
+                            <div class="contribution-label">TFR annuo (al netto dello 0,50%):</div>
+                            <div class="contribution-value" id="tfrAnnual">€ 0,00</div>
+                        </div>
+                        <div class="contribution-item" id="casellaEnti" hidden>
+                            <div class="contribution-label">Enti bilaterali e San.Arti. (quota fissa):</div>
+                            <div class="contribution-value" id="entiResult">€ 0,00</div>
+                        </div>
+                        <div class="contribution-item">
+                            <div class="contribution-label">Premio INAIL:</div>
+                            <div class="contribution-value" id="premioInail">€ 0,00</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-title">Netto in busta paga (annuale)</div>
+                    <div class="result-value" id="netSalaryResult">€ 0,00</div>
+                    <div class="breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">RAL:</span>
+                            <span class="breakdown-value" id="ralBreakdown">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">- Contributi dipendente:</span>
+                            <span class="breakdown-value" id="contributiDipendenteBreakdown">€ 0,00</span>
+                        </div>
+						<div class="breakdown-item">
+                            <span class="breakdown-label">Imponibile Fiscale:</span>
+                            <span class="breakdown-value" id="ImponibileFiscaleBreakdown">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">IRPEF lorda:</span>
+                            <span class="breakdown-value" id="irpefBreakdown">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Detrazione lavoro dipendente:</span>
+                            <span class="breakdown-value" id="detrazioniBreakdown">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Ulteriore detrazione (redditi 20.000-40.000 €):</span>
+                            <span class="breakdown-value" id="ulterioreDetrazioneBreakdown">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">- IRPEF netta:</span>
+                            <span class="breakdown-value" id="irpefNettaBreakdown">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">- Addizionali regionale e comunale:</span>
+                            <span class="breakdown-value" id="addizionaliBreakdown">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">+ Somma esente (redditi fino a 20.000 €):</span>
+                            <span class="breakdown-value" id="sommaBreakdown">€ 0,00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">+ Trattamento integrativo:</span>
+                            <span class="breakdown-value" id="trattamentoBreakdown">€ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="cuneoFiscale">0%</div>
+                        <div class="stat-label">Cuneo fiscale</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="netPercentage">0%</div>
+                        <div class="stat-label">% Netto/RAL</div>
+                    </div>
+					<div class="stat-item">
+                        <div class="stat-value" id="monthlyCostResult">€ 0,00</div>
+                        <div class="stat-label">Costo per mensilità</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="tfrMonthlyResult">€ 0,00</div>
+                        <div class="stat-label">TFR per mensilità</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="monthlyNetResult">€ 0,00</div>
+                        <div class="stat-label">Netto per mensilità</div>
+                    </div>
+					
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <p><strong>Tabelle aggiornate al 15/12/2026.</strong> Minimi contrattuali: Commercio e terziario Confcommercio dal 1° novembre 2026; Metalmeccanica industria dal 1° giugno 2026; Ristorazione e bar (Pubblici esercizi, esclusa la ristorazione collettiva) dal 1° giugno 2026; Turismo alberghi dal 1° maggio 2026; Studi professionali dal 1° dicembre 2026; Acconciatura ed estetica artigiani (CNEL H515) dal 1° ottobre 2026. Contributi e IRPEF dell'anno 2026, addizionali della Regione Piemonte e del Comune di Asti.</p>
+            <p>Il calcolo è una stima per un rapporto che dura tutto l'anno, senza altri redditi. Non sono compresi:</p>
+            <ul>
+                <li>enti bilaterali e assistenza sanitaria integrativa (compresi solo per acconciatura ed estetica: 36,14 € al mese a carico dell'azienda, importo del Piemonte) e previdenza complementare;</li>
+                <li>agevolazioni per le assunzioni (salvo lo sconto che inserisci tu: verifica prima di averne diritto), apprendistato, esonero dell'1,40% per i contratti stagionali;</li>
+                <li>detrazioni per familiari a carico e imposta sostitutiva del 5% sugli aumenti dei rinnovi contrattuali;</li>
+                <li>riduzione del contributo al fondo di integrazione salariale per le aziende fino a 5 dipendenti che non lo hanno usato;</li>
+                <li>altre indennità di funzione (compresa quella dei quadri), straordinari, ferie e permessi non goduti.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ===== TABELLE 2026 (verificate il 15/12/2026) =====
+            // Minimi mensili lordi a tempo pieno: [livello, importo], dal più alto al più basso.
+            const CCNL = {
+                commercio: {
+                    nome: 'Commercio e terziario', mensilita: 14,
+                    nota: 'Il livello 1 è il più alto, il 7 il più basso',
+                    // paga base + contingenza + terzo elemento nazionale 2,07 (dal 01/11/2026)
+                    livelli: [['1', 2560.87], ['2', 2283.00], ['3', 2024.38], ['4', 1818.75], ['5', 1691.70], ['6', 1570.16], ['7', 1422.27]],
+                    predefinito: '3'
+                },
+                metalmeccanico: {
+                    nome: 'Metalmeccanico industria', mensilita: 13,
+                    nota: 'A1 è il livello più alto (quadri), D1 il più basso',
+                    livelli: [['A1', 2907.01], ['B3', 2838.99], ['B2', 2542.98], ['B1', 2370.33], ['C3', 2211.43], ['C2', 2064.88], ['C1', 2022.12], ['D2', 1979.37], ['D1', 1784.94]],
+                    predefinito: 'C3'
+                },
+                ristorazione: {
+                    nome: 'Ristorazione e bar', mensilita: 14,
+                    nota: 'Il livello 1 è il più alto, il 7 il più basso',
+                    // paga base + contingenza (dal 01/06/2026)
+                    livelli: [['1', 2107.68], ['2', 1916.35], ['3', 1800.73], ['4', 1692.69], ['5', 1580.09], ['6S', 1514.83], ['6', 1491.57], ['7', 1390.20]],
+                    predefinito: '4'
+                },
+                turismo: {
+                    nome: 'Turismo – Alberghi', mensilita: 14,
+                    nota: 'Il livello 1 è il più alto, il 7 il più basso. Per alberghi a 1-2 stelle e campeggi i minimi sono più bassi',
+                    // paga base conglobata (dal 01/05/2026)
+                    livelli: [['1', 2084.71], ['2', 1905.40], ['3', 1797.04], ['4', 1695.69], ['5', 1590.27], ['6S', 1529.13], ['6', 1507.45], ['7', 1412.60]],
+                    predefinito: '4'
+                },
+                studi_professionali: {
+                    nome: 'Studi professionali', mensilita: 14,
+                    nota: 'Il livello 1 è il più alto, il 5 il più basso',
+                    livelli: [['1', 2156.37], ['2', 1878.26], ['3S', 1742.20], ['3', 1726.37], ['4S', 1674.10], ['4', 1614.12], ['5', 1502.19]],
+                    predefinito: '3'
+                },
+                estetica: {
+                    nome: 'Acconciatura ed estetica', mensilita: 13,
+                    nota: 'Il livello 1 è il più alto, il 4 il più basso',
+                    livelli: [['1', 1722.76], ['2', 1573.78], ['3', 1492.00], ['4', 1406.73]],   // CCNL H515
+                    indennita: { '1': 100 },          // responsabile tecnico, in proporzione all'orario
+                    soloOperai: ['3', '4'],
+                    // quota fissa mensile a carico ditta, anche per i part-time: bilateralità artigiana 25,72 + San.Arti. 10,42
+                    entiFissi: 36.14,
+                    predefinito: '3'
+                }
+            };
+
+            // Classi di dipendenti dell'azienda
+            const DIMENSIONI = { '5': 'Fino a 5', '15': 'Da 6 a 15', '50': 'Da 16 a 50', '51': 'Oltre 50' };
+            const DIMENSIONI_ARTIGIANI = { '15': 'Fino a 15' };
+
+            const IVS_DIPENDENTE = 9.19;             // quota pensione a carico del lavoratore
+            const ADDIZIONALE_TERMINE = 1.40;        // contratti a termine, a carico del datore
+            const PRIMA_FASCIA = 56224;              // oltre: 1% in più a carico del lavoratore (2026)
+
+            const el = id => document.getElementById(id);
+            const arrot = n => Math.round((n + Number.EPSILON) * 100) / 100;
+
+            el('calculateBtn').addEventListener('click', calcola);
+            el('printSintesiBtn').addEventListener('click', () => stampaPDF('print-sintesi'));
+            el('printDettaglioBtn').addEventListener('click', () => stampaPDF('print-dettaglio'));
+            el('contractType').addEventListener('change', aggiornaContratto);
+            document.querySelectorAll('.input-section select:not(#contractType), .input-section input').forEach(c => c.addEventListener('input', calcola));
+
+            el('contractDuration').value = 'determinato';
+            aggiornaContratto();
+
+            // Livelli, mensilità e dimensioni dipendono dal contratto scelto
+            function aggiornaContratto() {
+                const tipo = el('contractType').value, c = CCNL[tipo];
+                el('contractLevel').innerHTML = c.livelli.map(l => `<option value="${l[0]}">Livello ${l[0]}</option>`).join('');
+                el('contractLevel').value = c.predefinito;
+                el('notaLivello').textContent = c.nota;
+                el('monthlyPayments').value = String(c.mensilita);
+                const dim = tipo === 'estetica' ? DIMENSIONI_ARTIGIANI : DIMENSIONI, prima = el('dimensione').value;
+                // le chiavi numeriche restano in ordine crescente
+                el('dimensione').innerHTML = Object.keys(dim).map(k => `<option value="${k}">${dim[k]}</option>`).join('');
+                if (dim[prima]) el('dimensione').value = prima;
+                calcola();
+            }
+
+            function stampaPDF(modalita) {
+                calcola();
+                document.body.classList.add(modalita);
+                window.print();
+                document.body.classList.remove(modalita);
+            }
+
+            // Aliquote contributive 2026 in percentuale: totale e quota del dipendente
+            function aliquote(tipo, durata, qualifica, dimensione) {
+                const oltre15 = dimensione === '50' || dimensione === '51';
+                let totale, dipendente = IVS_DIPENDENTE, fondoDatore = 0;
+                if (tipo === 'metalmeccanico') {
+                    // Industria, CIGO compresa (1,70% fino a 50 dipendenti, 2,00% oltre)
+                    totale = qualifica === 'operaio' ? 39.87 : 37.65;
+                    if (oltre15) { totale += 0.90; dipendente += 0.30; }   // CIGS
+                    if (dimensione === '51') totale += 0.30;
+                } else if (tipo === 'estetica') {
+                    // Artigianato + fondo FSBA 0,60% (un quarto a carico del lavoratore)
+                    totale = (qualifica === 'operaio' ? 36.12 : 33.90) + 0.60;
+                    dipendente += 0.15;
+                    fondoDatore = 0.45;
+                } else {
+                    // Terziario, alberghi e studi 38,17%; bar e ristoranti 38,94% (0,77% in più per la malattia)
+                    totale = tipo === 'ristorazione' ? 38.94 : 38.17;
+                    // FIS, o fondo attività professionali per gli studi: un terzo a carico del lavoratore
+                    let fondo = dimensione === '5' ? 0.50 : 0.80;
+                    if (oltre15 && tipo === 'studi_professionali') fondo = 1.00;
+                    totale += fondo;
+                    dipendente += fondo / 3;
+                    fondoDatore = fondo * 2 / 3;
+                    if (oltre15 && tipo !== 'studi_professionali') { totale += 0.90; dipendente += 0.30; }   // CIGS
+                }
+                if (durata === 'determinato') totale += ADDIZIONALE_TERMINE;
+                const datore = totale - dipendente;
+                // Quota su cui opera l'agevolazione: esclusi i fondi di solidarietà e lo 0,30% per la formazione
+                return { totale, dipendente, datore, agevolabile: datore - fondoDatore - 0.30 };
+            }
+
+            function calcola() {
+                const tipo = el('contractType').value, c = CCNL[tipo];
+                const durata = el('contractDuration').value;
+                const parttime = el('workType').value === 'parttime';
+                el('gruppoOre').hidden = !parttime;
+                const numero = (id, max) => Math.min(max ?? Infinity, Math.max(0, parseFloat(el(id).value) || 0));
+                const ore = parttime ? numero('weeklyHours', 40) : 40;
+                const livello = el('contractLevel').value;
+                const mensilita = parseInt(el('monthlyPayments').value);
+                const superminimo = numero('superminimo'), scatti = numero('scattiAnzianita'), unaTantum = numero('unaTantum');
+                const tassoInail = numero('tassoInail', 150);
+
+                // Retribuzione
+                const base = arrot(c.livelli.find(l => l[0] === livello)[1] * ore / 40);
+                const previstaIndennita = (c.indennita || {})[livello] || 0;
+                el('gruppoIndennita').hidden = el('rigaIndennita').hidden = !previstaIndennita;
+                const indennita = el('indennita').value === 'si' ? arrot(previstaIndennita * ore / 40) : 0;
+                // Livelli previsti solo per operai: la qualifica è obbligata
+                const soloOperai = (c.soloOperai || []).includes(livello);
+                if (soloOperai) el('qualifica').value = 'operaio';
+                el('qualifica').disabled = soloOperai;
+                const mensile = base + indennita + superminimo + scatti;
+                const ral = arrot(mensile * mensilita + unaTantum);
+
+                // Contributi
+                const a = aliquote(tipo, durata, el('qualifica').value, el('dimensione').value);
+                const contributiDatore = arrot(ral * a.datore / 100);
+                const contributiDipendente = arrot(ral * a.dipendente / 100 + Math.max(0, ral - PRIMA_FASCIA) * 0.01);
+
+                // Agevolazione contributiva, con eventuale tetto mensile
+                const agevolata = el('agevolazione').checked;
+                el('gruppoAgevolazione').hidden = el('casellaSconto').hidden = el('casellaNetti').hidden = !agevolata;
+                const percSconto = numero('percSconto', 100), tettoSconto = numero('tettoSconto');
+                let sconto = agevolata ? ral * a.agevolabile / 100 * percSconto / 100 : 0;
+                if (tettoSconto > 0) sconto = Math.min(sconto, tettoSconto * 12);
+                sconto = arrot(sconto);
+                const datoreNetti = contributiDatore - sconto;
+
+                // TFR: RAL / 13,5 meno lo 0,50% già versato all'INPS con i contributi (L. 297/1982, art. 3)
+                const tfr = arrot(ral / 13.5 - ral * 0.005);
+                const inail = arrot(ral * tassoInail / 1000);
+                const enti = arrot((c.entiFissi || 0) * 12);
+                el('casellaEnti').hidden = !enti;
+                const costo = ral + datoreNetti + tfr + inail + enti;
+
+                // Imposte sul reddito di lavoro
+                const reddito = arrot(ral - contributiDipendente);
+                const irpefLorda = arrot(calcolaIrpef(reddito));
+                const detrazione = arrot(detrazioneLavoro(reddito));
+                const ulteriore = arrot(ulterioreDetrazione(reddito));
+                const irpefNetta = arrot(Math.max(0, irpefLorda - detrazione - ulteriore));
+                // Le addizionali si pagano solo se resta IRPEF netta
+                const addizionali = irpefNetta > 0 ? arrot(addizionaleRegionale(reddito)) + arrot(addizionaleComunale(reddito)) : 0;
+                const somma = arrot(sommaEsente(reddito));
+                const trattamento = arrot(trattamentoIntegrativo(reddito, irpefLorda, detrazione));
+                const netto = reddito - irpefNetta - addizionali + somma + trattamento;
+
+                const testi = {
+                    ralResult: euro(ral), monthlySalaryResult: euro(base), superminimoResult: euro(superminimo), indennitaResult: euro(indennita),
+                    scattiAnzianitaResult: euro(scatti), totalMonthlySalaryResult: euro(mensile),
+                    monthlyPaymentsResult: mensilita, unaTantumResult: euro(unaTantum),
+                    employerContributionRate: perc(a.datore, 2), employeeContributionRate: perc(a.dipendente, 2),
+                    totalContributionRate: perc(a.totale, 2), employerContributions: euro(contributiDatore),
+                    employeeContributions: euro(contributiDipendente), totalContributions: euro(datoreNetti + contributiDipendente),
+                    scontoResult: '- ' + euro(sconto), contributiNetti: euro(datoreNetti),
+                    totalCostResult: euro(costo), entiResult: euro(enti), tfrAnnual: euro(tfr), premioInail: tassoInail > 0 ? euro(inail) : 'non compreso',
+                    netSalaryResult: euro(netto), ralBreakdown: euro(ral), contributiDipendenteBreakdown: euro(contributiDipendente),
+                    ImponibileFiscaleBreakdown: euro(reddito), irpefBreakdown: euro(irpefLorda), detrazioniBreakdown: euro(detrazione),
+                    ulterioreDetrazioneBreakdown: euro(ulteriore), irpefNettaBreakdown: euro(irpefNetta),
+                    addizionaliBreakdown: euro(addizionali), sommaBreakdown: euro(somma), trattamentoBreakdown: euro(trattamento),
+                    cuneoFiscale: perc(costo > 0 ? (costo - netto) / costo * 100 : 0, 1),
+                    netPercentage: perc(ral > 0 ? netto / ral * 100 : 0, 1),
+                    monthlyCostResult: euro(costo / mensilita), tfrMonthlyResult: euro(tfr / mensilita), monthlyNetResult: euro(netto / mensilita)
+                };
+                for (const id in testi) el(id).textContent = testi[id];
+
+                // Banda dei parametri e data per la stampa
+                el('printDate').textContent = 'Calcolato il ' + new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' });
+                const parametri = [
+                    ['Contratto', c.nome], ['Durata', durata === 'determinato' ? 'Tempo determinato' : 'Tempo indeterminato'],
+                    ['Orario', parttime ? 'Part-time ' + ore + ' h' : 'Full-time 40 h'], ['Livello', livello],
+                    ['Qualifica', el('qualifica').selectedOptions[0].text], ['Dipendenti', el('dimensione').selectedOptions[0].text],
+                    ['Mensilità', mensilita], ['INAIL', tassoInail > 0 ? String(tassoInail).replace('.', ',') + ' ‰' : 'non compreso']
+                ];
+                if (agevolata) parametri.push(['Agevolazione', formato(percSconto, 0) + '%' + (tettoSconto > 0 ? ', max ' + euro(tettoSconto) + '/mese' : '')]);
+                if (indennita > 0) parametri.push(['Indennità di funzione', euro(indennita) + '/mese']);
+                if (superminimo > 0) parametri.push(['Superminimo', euro(superminimo) + '/mese']);
+                if (scatti > 0) parametri.push(['Scatti', euro(scatti) + '/mese']);
+                if (unaTantum > 0) parametri.push(['Una tantum', euro(unaTantum)]);
+                el('printParams').innerHTML = parametri.map(p =>
+                    `<div class="print-param-item"><div class="print-param-label">${p[0]}</div><div class="print-param-value">${p[1]}</div></div>`).join('');
+            }
+
+            // IRPEF 2026: 23% / 33% / 43% (L. 199/2025)
+            function calcolaIrpef(r) {
+                if (r <= 28000) return r * 0.23;
+                if (r <= 50000) return 6440 + (r - 28000) * 0.33;
+                return 13700 + (r - 50000) * 0.43;
+            }
+
+            // Detrazione lavoro dipendente per l'anno intero (art. 13 TUIR)
+            function detrazioneLavoro(r) {
+                let d = 0;
+                if (r <= 15000) d = 1955;
+                else if (r <= 28000) d = 1910 + 1190 * (28000 - r) / 13000;
+                else if (r <= 50000) d = 1910 * (50000 - r) / 22000;
+                if (r > 25000 && r <= 35000) d += 65;
+                return d;
+            }
+
+            // Ulteriore detrazione (L. 207/2024, art. 1 c. 6)
+            function ulterioreDetrazione(r) {
+                if (r > 20000 && r <= 32000) return 1000;
+                if (r > 32000 && r < 40000) return 1000 * (40000 - r) / 8000;
+                return 0;
+            }
+
+            // Somma che non concorre al reddito, fino a 20.000 € (L. 207/2024, art. 1 c. 4)
+            function sommaEsente(r) {
+                if (r <= 8500) return r * 0.071;
+                if (r <= 15000) return r * 0.053;
+                if (r <= 20000) return r * 0.048;
+                return 0;
+            }
+
+            // Trattamento integrativo (D.L. 3/2020, art. 1). Tra 15.000 e 28.000 € spetta solo se le detrazioni
+            // superano l'imposta: con la sola detrazione di lavoro non succede mai.
+            function trattamentoIntegrativo(r, lorda, detrazione) {
+                if (r <= 15000) return lorda > detrazione - 75 ? 1200 : 0;
+                if (r <= 28000) return Math.min(1200, Math.max(0, detrazione - lorda));
+                return 0;
+            }
+
+            // Addizionale regionale Piemonte 2026: 1,62% / 2,68% / 3,31% / 3,33%
+            function addizionaleRegionale(r) {
+                if (r <= 15000) return r * 0.0162;
+                if (r <= 28000) return 243 + (r - 15000) * 0.0268;
+                if (r <= 50000) return 591.40 + (r - 28000) * 0.0331;
+                return 1319.60 + (r - 50000) * 0.0333;
+            }
+
+            // Addizionale comunale Asti: esente fino a 7.500 €, poi 0,54% / 0,78% / 0,79% su tutto il reddito
+            function addizionaleComunale(r) {
+                if (r <= 7500) return 0;
+                if (r <= 28000) return r * 0.0054;
+                if (r <= 50000) return 151.20 + (r - 28000) * 0.0078;
+                return 322.80 + (r - 50000) * 0.0079;
+            }
+
+            function formato(n, decimali) {
+                return n.toLocaleString('it-IT', { minimumFractionDigits: decimali, maximumFractionDigits: decimali, useGrouping: 'always' });
+            }
+            function euro(n) { return '€ ' + formato(n, 2); }
+            function perc(n, decimali) { return formato(n, decimali) + '%'; }
+        });
+    </script>
+</body>
+</html>
